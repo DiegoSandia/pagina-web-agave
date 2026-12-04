@@ -41,6 +41,7 @@ export default function Footer() {
           <span>© {new Date().getFullYear()} El Agave · Birria & Cantaritos</span>
           {PRIVACY_READY && <PrivacyLink className="footer-legal">Aviso de privacidad</PrivacyLink>}
           <span>La propina es opcional · Consume con moderación</span>
+          <span>Sitio creado por <a href="https://www.weblynmx.com" target="_blank" rel="noopener" className="footer-credit">weblynmx.com</a></span>
         </div>
       </div>
       <PrivacyDialog />

@@ -2599,6 +2599,15 @@ select.input:disabled {
 .footer-col a:hover {
   color: var(--gold);
 }
+a.footer-credit {
+  display: inline;
+  color: var(--smoke);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a.footer-credit:hover {
+  color: var(--gold);
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
