@@ -30,6 +30,8 @@ export const SITE = {
   email: 'elagavearandas@gmail.com',
   instagram: 'https://instagram.com/el_agave_arandas',
   instagramHandle: '@el_agave_arandas',
+  facebook: 'https://facebook.com/cantaritoselagave',
+  facebookLabel: 'El Agave',
   rating: 4.4,
 };
 
@@ -45,8 +47,6 @@ export type Branch = {
   area: string;
   postalCode: string;
   mapsQuery: string;
-  facebook: string;
-  facebookHandle: string;
   placeId: string;
   rating: number;
   reviewCount: number;
@@ -61,8 +61,6 @@ export const BRANCHES: Branch[] = [
     area: 'Res. El Dorado, Tlalnepantla',
     postalCode: '54026',
     mapsQuery: 'Av. Niños Héroes 26, Residencial El Dorado, Tlalnepantla de Baz, Estado de México',
-    facebook: 'https://facebook.com/Agavearboledas',
-    facebookHandle: 'Agavearboledas',
     placeId: 'ChIJv3R-YwAd0oUR7bI8fhf2seM',
     rating: 4.4,
     reviewCount: 57,
@@ -75,8 +73,6 @@ export const BRANCHES: Branch[] = [
     area: 'San Javier, Tlalnepantla Centro',
     postalCode: '54030',
     mapsQuery: 'Av. Morelos 39, San Javier, Tlalnepantla de Baz, Estado de México',
-    facebook: 'https://facebook.com/cantaritoselagave',
-    facebookHandle: 'cantaritoselagave',
     placeId: 'ChIJDUTgGB330YURjObAqnz2DSA',
     rating: 4.4,
     reviewCount: 294,

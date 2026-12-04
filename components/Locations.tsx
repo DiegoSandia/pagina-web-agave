@@ -5,7 +5,7 @@ import { BRANCHES, SITE, directionsUrl, mapEmbedUrl, placeUrl, writeReviewUrl, t
 import { SCHEDULES, formatSlot } from '@/lib/hours';
 import { useOpenStatus } from '@/lib/useOpenStatus';
 import LiveStatus from './LiveStatus';
-import { ArrowUpRight, Facebook, Phone, Pin, Star } from './icons';
+import { ArrowUpRight, Phone, Pin, Star } from './icons';
 
 const ORDER = [1, 2, 3, 4, 5, 6, 0];
 const NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -57,9 +57,6 @@ function BranchCard({ b, i }: { b: Branch; i: number }) {
         </a>
         <a href={`tel:${SITE.phoneTel}`} className="btn btn-ghost btn-sm">
           <Phone size={15} /> Llamar
-        </a>
-        <a href={b.facebook} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={`Facebook de ${b.name}`}>
-          <Facebook size={17} />
         </a>
       </div>
     </article>

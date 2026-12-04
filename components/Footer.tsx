@@ -23,7 +23,6 @@ export default function Footer() {
             <div key={b.id} className="footer-col">
               <h3>{b.name}</h3>
               <p>{b.street}<br />{b.area}</p>
-              <a href={b.facebook} target="_blank" rel="noopener noreferrer"><Facebook size={15} /> {b.facebookHandle}</a>
             </div>
           ))}
 
@@ -34,6 +33,7 @@ export default function Footer() {
             <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer"><Instagram size={15} /> {SITE.instagramHandle}</a>
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer"><Facebook size={15} /> {SITE.facebookLabel}</a>
           </div>
         </div>
 

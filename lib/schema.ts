@@ -21,7 +21,7 @@ export function jsonLd() {
         name: SITE.legalName,
         url: SITE.url,
         logo: `${SITE.url}/icon.png`,
-        sameAs: [SITE.instagram, ...BRANCHES.map((b) => b.facebook)],
+        sameAs: [SITE.instagram, SITE.facebook],
       },
       ...BRANCHES.map((b) => ({
         '@type': 'Restaurant',
@@ -36,7 +36,7 @@ export function jsonLd() {
         priceRange: '$$',
         acceptsReservations: `${SITE.url}/reservar`,
         menu: menuId,
-        sameAs: [b.facebook],
+        sameAs: [SITE.facebook],
         address: {
           '@type': 'PostalAddress',
           streetAddress: b.street,
