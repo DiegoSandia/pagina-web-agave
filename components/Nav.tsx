@@ -12,7 +12,6 @@ import { lockScroll } from '@/lib/lenis';
 const LINKS = [
   { href: '#firma', label: 'La firma' },
   { href: '#menu', label: 'Menú' },
-  { href: '#ambiente', label: 'Ambiente' },
   { href: '#grupos', label: 'Posadas' },
   { href: '#sucursales', label: 'Sucursales' },
 ];

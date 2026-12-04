@@ -3,7 +3,6 @@ import type { BranchId } from './hours';
 
 import birriaNeon from '@/assets/photos/v2/birria-neon.jpg';
 import birriaConsome from '@/assets/photos/v2/birria-consome.jpg';
-import cenitalBirria from '@/assets/photos/v2/cenital-birria.jpg';
 import cazuela10l from '@/assets/photos/v2/cazuela-10l.jpg';
 import cantaritoNeon from '@/assets/photos/v2/cantarito-neon.jpg';
 import barraCantaritos from '@/assets/photos/v2/barra-cantaritos.jpg';
@@ -15,15 +14,7 @@ import tacosNeon from '@/assets/photos/v2/tacos-neon.jpg';
 import desayuno from '@/assets/photos/v2/desayuno.jpg';
 import chilaquilesPollo from '@/assets/photos/v2/chilaquiles-pollo.jpg';
 import enchiladasPour from '@/assets/photos/v2/enchiladas-pour.jpg';
-import barraMojito from '@/assets/photos/v2/barra-mojito.jpg';
 import papasMojito from '@/assets/photos/v2/papas-mojito.jpg';
-import carneJugo from '@/assets/photos/v2/carne-jugo.jpg';
-import mojitosMesa from '@/assets/photos/v3/mojitos-mesa.jpg';
-import alitasBarra from '@/assets/photos/v3/alitas-barra.jpg';
-import tacosMojito from '@/assets/photos/v3/tacos-mojito.jpg';
-import antojitos from '@/assets/photos/v3/antojitos.jpg';
-import mesaNeon from '@/assets/photos/v3/mesa-neon.jpg';
-import desayunoCenital from '@/assets/photos/v3/desayuno-cenital.jpg';
 import flotante from '@/assets/photos/v3/flotante.jpg';
 import birriaNoodles from '@/assets/photos/birria-noodles.jpg';
 import aguaJamaica from '@/assets/photos/agua-jamaica.jpg';
@@ -542,18 +533,6 @@ export const WEEK = [
   { day: 5, short: 'Vie', name: 'Viernes', hours: 'Desde 10 AM', plan: 'Karaoke Centro' },
   { day: 6, short: 'Sáb', name: 'Sábado', hours: 'Desde 10 AM', plan: 'Karaoke Centro' },
   { day: 0, short: 'Dom', name: 'Domingo', hours: 'Desde 10 AM', plan: 'Desayuno y birria' },
-];
-
-export const GALLERY: { img: StaticImageData; alt: string; label: string; span?: 'tall' | 'wide' | 'big'; pos?: string }[] = [
-  { img: mojitosMesa, alt: 'Tres mega mojitos de sabores en una mesa de madera bajo el letrero de neón', label: 'Mega bebidas', span: 'big' },
-  { img: barraMojito, alt: 'Bartender sirviendo ron en un mega mojito en la barra', label: 'La barra', span: 'tall' },
-  { img: alitasBarra, alt: 'Alitas doradas junto a una bebida en capas bajo el neón', label: 'Alitas', span: 'tall', pos: '62% 50%' },
-  { img: tacosMojito, alt: 'Tacos con mojito y shots bajo el letrero de neón', label: 'Tacos', span: 'tall', pos: '58% 50%' },
-  { img: cenitalBirria, alt: 'Birria vista desde arriba con cebolla, cilantro y limón', label: 'Birria' },
-  { img: mesaNeon, alt: 'Mesa de madera con birria y tacos bajo el letrero de neón de El Agave', label: 'Tu mesa', span: 'big', pos: '50% 80%' },
-  { img: antojitos, alt: 'Mesa con antojitos, salsas y consomé en platos de barro', label: 'Al centro', pos: '50% 72%' },
-  { img: desayunoCenital, alt: 'Desayuno en salsas verde y roja visto desde arriba, con tortillas y cantarito', label: 'Desayunos', span: 'wide' },
-  { img: carneJugo, alt: 'Carne en su jugo con frijoles y chiles', label: 'Carne en su jugo', span: 'wide', pos: '50% 60%' },
 ];
 
 export const FAQ = [

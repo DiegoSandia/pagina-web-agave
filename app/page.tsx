@@ -3,7 +3,6 @@ import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Signature from '@/components/Signature';
 import MenuSection from '@/components/MenuSection';
-import Gallery from '@/components/Gallery';
 import Locations from '@/components/Locations';
 import Groups from '@/components/Groups';
 import Reserve from '@/components/Reserve';
@@ -21,7 +20,6 @@ export default function Home() {
         <Marquee />
         <Signature />
         <MenuSection />
-        <Gallery />
         <Groups />
         <Locations />
         <Reserve />
