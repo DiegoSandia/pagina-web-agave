@@ -1,6 +1,8 @@
-import { FAQ } from '@/lib/site';
+import { FAQ, type FaqTopic } from '@/lib/site';
 
-export default function Faq() {
+export default function Faq({ topic }: { topic: FaqTopic }) {
+  const items = FAQ.filter((f) => f.topic === topic);
+  if (!items.length) return null;
   return (
     <section id="faq" className="section faq" aria-labelledby="faq-title">
       <div className="container faq-grid">
@@ -10,7 +12,7 @@ export default function Faq() {
           <p className="lede rv">Si no está aquí, escríbenos por WhatsApp y te contestamos.</p>
         </header>
         <div className="faq-list">
-          {FAQ.map((f, i) => (
+          {items.map((f, i) => (
             <details key={i} name="faq" className="faq-item rv" open={i === 0}>
               <summary>
                 <span>{f.q}</span>

@@ -15,7 +15,8 @@ const PERKS = [
   { title: 'Karaoke', copy: 'Miércoles en Arboledas. Viernes y sábado en Centro.' },
 ];
 
-export default function Groups() {
+export default function Groups({ asPage = false }: { asPage?: boolean }) {
+  const Title = asPage ? 'h1' : 'h2';
   const open = () => {
     track('Abrir reserva', { desde: 'grupos', origen: getOrigin() });
     openReserve({ occasion: 'Posada' });
@@ -31,9 +32,9 @@ export default function Groups() {
 
         <div className="groups-copy">
           <p className="eyebrow rv">Posadas · cumpleaños · equipos</p>
-          <h2 id="groups-title" className="h-xl rv">
+          <Title id="groups-title" className="h-xl rv">
             Trae a <span className="neon">todo el grupo</span>
-          </h2>
+          </Title>
           <p className="lede rv">
             La posada de la oficina, el cumpleaños o la reunión de fin de año. Elige paquete de desayuno, comida o cena: dinos cuántos son y qué día, y te cotizamos por WhatsApp.
           </p>

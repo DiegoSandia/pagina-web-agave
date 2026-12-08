@@ -37,23 +37,23 @@ export default function Hero() {
           </p>
 
           <div className="hero-ctas">
-            <a href="#reservar" className="btn btn-primary btn-lg">
+            <a href="/reservar" className="btn btn-primary btn-lg">
               Aparta tu mesa <ArrowRight />
             </a>
-            <a href="#menu" className="btn btn-ghost btn-lg">
+            <a href="/menu" className="btn btn-ghost btn-lg">
               Ver el menú
             </a>
           </div>
         </div>
 
         <div className="hero-meta">
-          <a href="#sucursales" className="hero-chip">
+          <a href="/sucursales" className="hero-chip">
             <span className="stars" aria-hidden="true">
               {Array.from({ length: 5 }, (_, i) => <Star key={i} size={13} />)}
             </span>
             <strong>{SITE.rating}</strong> · {TOTAL_REVIEWS} reseñas en Google
           </a>
-          <a href="#sucursales" className="hero-chip">
+          <a href="/sucursales" className="hero-chip">
             <Pin size={15} /> Arboledas · Centro
           </a>
           <a href="#firma" className="scroll-cue" aria-label="Seguir bajando">

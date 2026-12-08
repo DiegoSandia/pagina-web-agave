@@ -2,28 +2,22 @@ import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Signature from '@/components/Signature';
-import MenuSection from '@/components/MenuSection';
-import Locations from '@/components/Locations';
-import Groups from '@/components/Groups';
-import Reserve from '@/components/Reserve';
-import Faq from '@/components/Faq';
+import HomeHub from '@/components/HomeHub';
+import LegacyAnchors from '@/components/LegacyAnchors';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
 
 export default function Home() {
   return (
     <>
-      <a href="#menu" className="skip">Saltar al menú</a>
+      <LegacyAnchors />
+      <a href="#firma" className="skip">Saltar al contenido</a>
       <Nav />
       <main>
         <Hero />
         <Marquee />
         <Signature />
-        <MenuSection />
-        <Groups />
-        <Locations />
-        <Reserve />
-        <Faq />
+        <HomeHub />
       </main>
       <Footer />
       <Dock />

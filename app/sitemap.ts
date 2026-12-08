@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE.url}/`, lastModified: now, changeFrequency: 'weekly', priority: 1 },
     { url: `${SITE.url}/menu`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE.url}/posadas`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE.url}/sucursales`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE.url}/reservar`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ];
 }

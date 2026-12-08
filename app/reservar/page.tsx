@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Reserve from '@/components/Reserve';
 import Locations from '@/components/Locations';
+import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
 
@@ -15,10 +16,11 @@ export const metadata: Metadata = {
 export default function ReservarPage() {
   return (
     <>
-      <Nav onHome={false} />
+      <Nav />
       <main className="page-main">
         <Reserve asPage />
         <Locations />
+        <Faq topic="reservar" />
       </main>
       <Footer />
       <Dock onHome={false} />

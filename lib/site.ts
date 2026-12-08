@@ -531,19 +531,21 @@ export const WEEK = [
   { day: 0, short: 'Dom', name: 'Domingo', hours: 'Desde 10 AM', plan: 'Desayuno y birria' },
 ];
 
-export const FAQ = [
-  { q: '¿Qué horario tienen?', a: 'Centro abre todos los días de 10:00 AM a 2:00 AM. Arboledas abre de martes a domingo de 10:00 AM a 5:00 AM. Los desayunos se sirven de 10:00 a 14:00 h en ambas.' },
-  { q: '¿Cuánto cuesta la birria?', a: 'La birria estilo Jalisco mediana (120 g) cuesta $150 y la grande (170 g) $175. El consomé solo está en $40, el birriamen en $150 y la orden de 3 tacos de birria en $120.' },
-  { q: '¿Cómo funciona el 2×1 en copeo?', a: 'Es todos los días, por persona e incluye un mezclador. Aplican restricciones: Hypnotic y Jägermeister no entran en ninguna preparación.' },
-  { q: '¿Hacen eventos y grupos?', a: 'Sí: posadas, cumpleaños, grupos de trabajo y reuniones. Para mesas grandes tenemos cazuelas de cantarito de 5 y 10 litros. Aparta en la sección Posadas y grupos o escríbenos por WhatsApp con anticipación; en diciembre las fechas se llenan rápido.' },
-  { q: '¿Tienen paquetes para posadas?', a: 'Sí, hay paquetes de desayuno, comida y cena según el número de personas. Dinos cuántos son, qué día y en qué sucursal, y te mandamos la cotización por WhatsApp.' },
-  { q: '¿Cómo reservo una mesa?', a: 'En la sección Reservar de esta página: eliges sucursal, día, hora y cuántos vienen, se abre WhatsApp con todo escrito y te confirmamos la mesa por ese chat. Toma 20 segundos.' },
-  { q: '¿Qué promociones tienen?', a: '2×1 en copeo todos los días, pulque 2×1 miércoles y jueves, cantarito chico de cortesía con mesa de 4 o más y karaoke los miércoles en Arboledas y viernes y sábado en Centro. Los domingos, desayuno y birria.' },
-  { q: '¿Hay música en vivo?', a: 'Sí. En Centro hay música en vivo de miércoles a domingo y en Arboledas de jueves a domingo. El karaoke es los miércoles en Arboledas y viernes y sábado en Centro.' },
-  { q: '¿Qué formas de pago aceptan?', a: 'Efectivo, tarjeta de crédito y débito, y pago con el celular.' },
-  { q: '¿Tienen estacionamiento?', a: 'Sí, contamos con valet parking.' },
-  { q: '¿Puedo ir con niños o con mascotas?', a: 'Los niños son bienvenidos. Por ahora no se permiten mascotas.' },
-  { q: '¿Tienen terraza?', a: 'Sí, en la sucursal Arboledas. Puedes pedir mesa en terraza al reservar, sujeto a disponibilidad.' },
-  { q: '¿Hacen envíos a domicilio o para llevar?', a: 'Por el momento no. Solo servimos en el lugar, así que te esperamos en cualquiera de las dos sucursales.' },
-  { q: '¿La propina está incluida?', a: 'No. La propina es opcional.' },
+export type FaqTopic = 'menu' | 'posadas' | 'sucursales' | 'reservar';
+
+export const FAQ: { topic: FaqTopic; q: string; a: string }[] = [
+  { topic: 'sucursales', q: '¿Qué horario tienen?', a: 'Centro abre todos los días de 10:00 AM a 2:00 AM. Arboledas abre de martes a domingo de 10:00 AM a 5:00 AM. Los desayunos se sirven de 10:00 a 14:00 h en ambas.' },
+  { topic: 'menu', q: '¿Cuánto cuesta la birria?', a: 'La birria estilo Jalisco mediana (120 g) cuesta $150 y la grande (170 g) $175. El consomé solo está en $40, el birriamen en $150 y la orden de 3 tacos de birria en $120.' },
+  { topic: 'menu', q: '¿Cómo funciona el 2×1 en copeo?', a: 'Es todos los días, por persona e incluye un mezclador. Aplican restricciones: Hypnotic y Jägermeister no entran en ninguna preparación.' },
+  { topic: 'posadas', q: '¿Hacen eventos y grupos?', a: 'Sí: posadas, cumpleaños, grupos de trabajo y reuniones. Para mesas grandes tenemos cazuelas de cantarito de 5 y 10 litros. Aparta en la página Posadas o escríbenos por WhatsApp con anticipación; en diciembre las fechas se llenan rápido.' },
+  { topic: 'posadas', q: '¿Tienen paquetes para posadas?', a: 'Sí, hay paquetes de desayuno, comida y cena según el número de personas. Dinos cuántos son, qué día y en qué sucursal, y te mandamos la cotización por WhatsApp.' },
+  { topic: 'reservar', q: '¿Cómo reservo una mesa?', a: 'En la página Reservar: eliges sucursal, día, hora y cuántos vienen, se abre WhatsApp con todo escrito y te confirmamos la mesa por ese chat. Toma 20 segundos.' },
+  { topic: 'menu', q: '¿Qué promociones tienen?', a: '2×1 en copeo todos los días, pulque 2×1 miércoles y jueves, cantarito chico de cortesía con mesa de 4 o más y karaoke los miércoles en Arboledas y viernes y sábado en Centro. Los domingos, desayuno y birria.' },
+  { topic: 'sucursales', q: '¿Hay música en vivo?', a: 'Sí. En Centro hay música en vivo de miércoles a domingo y en Arboledas de jueves a domingo. El karaoke es los miércoles en Arboledas y viernes y sábado en Centro.' },
+  { topic: 'sucursales', q: '¿Qué formas de pago aceptan?', a: 'Efectivo, tarjeta de crédito y débito, y pago con el celular.' },
+  { topic: 'sucursales', q: '¿Tienen estacionamiento?', a: 'Sí, contamos con valet parking.' },
+  { topic: 'sucursales', q: '¿Puedo ir con niños o con mascotas?', a: 'Los niños son bienvenidos. Por ahora no se permiten mascotas.' },
+  { topic: 'sucursales', q: '¿Tienen terraza?', a: 'Sí, en la sucursal Arboledas. Puedes pedir mesa en terraza al reservar, sujeto a disponibilidad.' },
+  { topic: 'menu', q: '¿Hacen envíos a domicilio o para llevar?', a: 'Por el momento no. Solo servimos en el lugar, así que te esperamos en cualquiera de las dos sucursales.' },
+  { topic: 'menu', q: '¿La propina está incluida?', a: 'No. La propina es opcional.' },
 ];

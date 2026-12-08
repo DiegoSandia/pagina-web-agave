@@ -23,8 +23,9 @@ const nextConfig: NextConfig = {
       { source: '/resena-arboledas', destination: review(PLACE.arboledas), permanent: false },
       { source: '/resena-centro', destination: review(PLACE.centro), permanent: false },
       { source: '/whatsapp', destination: 'https://wa.me/525671304217', permanent: false },
-      { source: '/horario', destination: '/#sucursales', permanent: false },
-      { source: '/ubicacion', destination: '/#sucursales', permanent: false },
+      { source: '/horario', destination: '/sucursales', permanent: false },
+      { source: '/ubicacion', destination: '/sucursales', permanent: false },
+      { source: '/grupos', destination: '/posadas', permanent: false },
       { source: '/carta', destination: '/menu', permanent: true },
       { source: '/reservas', destination: '/reservar', permanent: true },
     ];

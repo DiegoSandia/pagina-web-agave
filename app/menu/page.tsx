@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import MenuSection from '@/components/MenuSection';
+import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
 import { ArrowRight, WhatsApp } from '@/components/icons';
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <>
-      <Nav onHome={false} />
+      <Nav />
       <main className="page-main">
         <MenuSection asPage />
+        <Faq topic="menu" />
         <section className="page-cta">
           <div className="container page-cta-inner">
             <div>

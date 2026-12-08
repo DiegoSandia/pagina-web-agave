@@ -63,7 +63,8 @@ function BranchCard({ b, i }: { b: Branch; i: number }) {
   );
 }
 
-export default function Locations() {
+export default function Locations({ asPage = false }: { asPage?: boolean }) {
+  const Title = asPage ? 'h1' : 'h2';
   const status = useOpenStatus();
   return (
     <section id="sucursales" className="section locations" aria-labelledby="loc-title">
@@ -71,7 +72,7 @@ export default function Locations() {
         <header className="section-head">
           <div>
             <p className="eyebrow rv">Visítanos</p>
-            <h2 id="loc-title" className="h-xl rv">Dos casas en <span className="neon">Tlalnepantla</span></h2>
+            <Title id="loc-title" className="h-xl rv">Dos casas en <span className="neon">Tlalnepantla</span></Title>
           </div>
           <p className="lede rv">Mismo menú, misma birria, mismos cantaritos. Centro abre todos los días; Arboledas se queda hasta las 5 de la mañana.</p>
         </header>
