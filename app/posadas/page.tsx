@@ -28,7 +28,7 @@ export default function PosadasPage() {
               <p>Dinos personas, día y sucursal, y te mandamos la cotización por WhatsApp.</p>
             </div>
             <div className="page-cta-actions">
-              <a href={waLink('Hola, quiero cotizar un paquete para grupo. Somos ___ personas, para (desayuno / comida / cena), el día ___, en la sucursal ___.')} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+              <a href={waLink('Hola, quiero cotizar un Paquete Fin de Año. Somos ___ personas, el día ___, en la sucursal ___.')} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
                 <WhatsApp size={20} /> Cotizar paquete
               </a>
               <a href="/menu" className="btn btn-ghost btn-lg">

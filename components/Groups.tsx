@@ -9,9 +9,9 @@ import { openReserve } from './ReserveModal';
 import { ArrowRight, Spark, WhatsApp } from './icons';
 
 const PERKS = [
-  { title: 'Paquetes para tu grupo', copy: 'Desayuno, comida o cena, según cuántos sean. Te cotizamos por WhatsApp.' },
+  { title: 'Paquetes Fin de Año', copy: 'De 4 a 10 personas, precio por persona: birria, consomé, nachos, alitas, boneless, cantaritos, postres y shots, con bebidas como Maestro Dobel, Buchanan’s o cerveza.' },
+  { title: 'Paquete a la medida', copy: '¿Son más de 10? Te armamos un paquete con bebidas o barra libre, según lo que necesiten.' },
   { title: 'Cazuelas para compartir', copy: 'De 5 litros ($990) y de 10 litros ($1,799) para que nadie se quede con el vaso vacío.' },
-  { title: 'Cubetas, 2×1 y cortesía', copy: 'Cubetas desde $270, 2×1 en copeo todos los días y cantarito chico de cortesía en mesas de 4+.' },
   { title: 'Karaoke', copy: 'Miércoles en Arboledas. Viernes y sábado en Centro.' },
 ];
 
@@ -36,7 +36,7 @@ export default function Groups({ asPage = false }: { asPage?: boolean }) {
             Trae a <span className="neon">todo el grupo</span>
           </Title>
           <p className="lede rv">
-            La posada de la oficina, el cumpleaños o la reunión de fin de año. Elige paquete de desayuno, comida o cena: dinos cuántos son y qué día, y te cotizamos por WhatsApp.
+            La posada de la oficina, el cumpleaños o la reunión de fin de año. Tenemos Paquetes Fin de Año para grupos de 4 a 10 personas y paquetes a la medida para grupos más grandes. Dinos cuántos son y qué día, y te mandamos el precio por WhatsApp.
           </p>
 
           <ul className="groups-perks rv">
@@ -57,7 +57,7 @@ export default function Groups({ asPage = false }: { asPage?: boolean }) {
             </button>
             <a
               className="btn btn-ghost btn-lg"
-              href={waLink('Hola, quiero cotizar un paquete para grupo. Somos ___ personas, para (desayuno / comida / cena), el día ___, en la sucursal ___.')}
+              href={waLink('Hola, quiero cotizar un Paquete Fin de Año. Somos ___ personas, el día ___, en la sucursal ___.')}
               target="_blank"
               rel="noopener noreferrer"
             >
