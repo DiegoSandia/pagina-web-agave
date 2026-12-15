@@ -4,6 +4,7 @@ import { BRANCHES, SITE } from '@/lib/site';
 import { PRIVACY_READY } from '@/lib/privacy';
 import { Facebook, Instagram } from './icons';
 import PrivacyDialog, { PrivacyLink } from './PrivacyDialog';
+import InstallLink from './InstallLink';
 
 export default function Footer() {
   return (
@@ -32,6 +33,7 @@ export default function Footer() {
             <a href="/reservar">Reservar mesa</a>
             <a href="/posadas">Posadas y grupos</a>
             <a href="/sucursales">Sucursales y horarios</a>
+            <InstallLink />
             <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer"><Instagram size={15} /> {SITE.instagramHandle}</a>

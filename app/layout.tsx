@@ -6,6 +6,8 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import SmoothScroll from '@/components/SmoothScroll';
 import Tracker from '@/components/Tracker';
 import AdTags from '@/components/AdTags';
+import Pwa from '@/components/Pwa';
+import AppTabs from '@/components/AppTabs';
 import { SITE } from '@/lib/site';
 import { jsonLd } from '@/lib/schema';
 import './globals.css';
@@ -41,12 +43,15 @@ export const metadata: Metadata = {
     description: 'Birria estilo Jalisco y cantaritos en Tlalnepantla.',
   },
   formatDetection: { telephone: false },
+  applicationName: 'El Agave',
+  appleWebApp: { capable: true, title: 'El Agave', statusBarStyle: 'black-translucent' },
   verification: { google: 'yVpIGrK_PPoYSSCsWaUTqO_8pni4TZ6MHltFkzfRKcU' },
 };
 
 export const viewport: Viewport = {
   themeColor: '#0A0706',
   colorScheme: 'dark',
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -60,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <Tracker />
         {children}
+        <AppTabs />
+        <Pwa />
         <AdTags />
         <Analytics />
         <SpeedInsights />
