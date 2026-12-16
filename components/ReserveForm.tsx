@@ -13,6 +13,58 @@ import { ArrowRight, WhatsApp } from './icons';
 const NAME_KEY = 'agave_nombre';
 const PHONE_KEY = 'agave_tel';
 const EMAIL_KEY = 'agave_correo';
+const BRANCH_KEY = 'agave_sucursal';
+
+type Cita = { titulo: string; inicio: Date; lugar: string; detalle: string };
+const stamp = (d: Date) =>
+  `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}00`;
+
+/** Google Calendar en Android y computadora; archivo .ics (abre Calendario) en iPhone. */
+function addToCalendar(c: Cita) {
+  const fin = new Date(c.inicio.getTime() + 2 * 3600_000);
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) {
+    const q = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: c.titulo,
+      dates: `${stamp(c.inicio)}/${stamp(fin)}`,
+      ctz: 'America/Mexico_City',
+      location: c.lugar,
+      details: c.detalle,
+    });
+    window.open(`https://calendar.google.com/calendar/render?${q}`, '_blank', 'noopener');
+    return;
+  }
+  const esc = (s: string) => s.replace(/[\\,;]/g, (m) => '\\' + m).replace(/\n/g, '\\n');
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//El Agave//Reservas//ES',
+    'BEGIN:VEVENT',
+    `UID:${stamp(c.inicio)}-${Math.random().toString(36).slice(2)}@el-agave-arandas.com`,
+    `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(c.inicio)}`,
+    `DTEND:${stamp(fin)}`,
+    `SUMMARY:${esc(c.titulo)}`,
+    `LOCATION:${esc(c.lugar)}`,
+    `DESCRIPTION:${esc(c.detalle)}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT2H',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Tu mesa en El Agave',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'reserva-el-agave.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
 
 // Mexican mobile/landline: 10 digits, optionally typed with +52 / 52 / 1 prefixes and spaces.
 function phoneDigits(raw: string) {
@@ -94,7 +146,7 @@ export default function ReserveForm({ idPrefix = 'res', preset }: { idPrefix?: s
   const [emailError, setEmailError] = useState(false);
   // Never preselected or remembered: marketing needs a fresh, explicit yes.
   const [promos, setPromos] = useState(false);
-  const [sent, setSent] = useState<{ url: string; folio: string; when: string } | null>(null);
+  const [sent, setSent] = useState<{ url: string; folio: string; when: string; cita: Cita } | null>(null);
   const [honeypot, setHoneypot] = useState('');
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -102,8 +154,10 @@ export default function ReserveForm({ idPrefix = 'res', preset }: { idPrefix?: s
 
   useEffect(() => {
     const s = new URLSearchParams(window.location.search).get('sucursal');
-    if (BRANCHES.some((b) => b.id === s)) setBranch(s as BranchId);
     try {
+      // La del link manda; si no, la última en la que apartó.
+      const guardada = s ?? localStorage.getItem(BRANCH_KEY);
+      if (BRANCHES.some((b) => b.id === guardada)) setBranch(guardada as BranchId);
       setName(localStorage.getItem(NAME_KEY) ?? '');
       setPhone(localStorage.getItem(PHONE_KEY) ?? '');
       setEmail(localStorage.getItem(EMAIL_KEY) ?? '');
@@ -154,6 +208,7 @@ export default function ReserveForm({ idPrefix = 'res', preset }: { idPrefix?: s
       localStorage.setItem(NAME_KEY, name.trim());
       localStorage.setItem(PHONE_KEY, prettyPhone(tel));
       if (mail) localStorage.setItem(EMAIL_KEY, mail);
+      localStorage.setItem(BRANCH_KEY, branch);
     } catch {}
 
     const folio = `AG-${Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, '0')}`;
@@ -194,7 +249,19 @@ export default function ReserveForm({ idPrefix = 'res', preset }: { idPrefix?: s
     ].join('\n');
     const url = waLink(msg);
     window.open(url, '_blank', 'noopener');
-    setSent({ url, folio, when: `${current.name} · ${longDate(date)} · ${slot.label}` });
+    const inicio = fromIso(date);
+    inicio.setMinutes(slot.mins);
+    setSent({
+      url,
+      folio,
+      when: `${current.name} · ${longDate(date)} · ${slot.label}`,
+      cita: {
+        titulo: `Mesa en El Agave ${current.name}`,
+        inicio,
+        lugar: `El Agave ${current.name}, ${current.mapsQuery}`,
+        detalle: `${peopleText} · Folio ${folio}. Te confirmamos por WhatsApp. Dudas: ${SITE.phoneDisplay}. el-agave-arandas.com`,
+      },
+    });
   }
 
   if (sent) {
@@ -211,6 +278,16 @@ export default function ReserveForm({ idPrefix = 'res', preset }: { idPrefix?: s
         <a href={sent.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg btn-block">
           <WhatsApp size={20} /> Abrir WhatsApp otra vez
         </a>
+        <button
+          type="button"
+          className="btn btn-ghost btn-lg btn-block"
+          onClick={() => {
+            addToCalendar(sent.cita);
+            track('Agregar a calendario', { sucursal: current.name });
+          }}
+        >
+          Agregar a mi calendario
+        </button>
         <button type="button" className="btn btn-link" onClick={() => { setPromos(false); setSent(null); }}>Hacer otra reserva</button>
       </div>
     );
