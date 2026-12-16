@@ -3698,3 +3698,25 @@ a.footer-credit:hover {
   color: var(--smoke);
   font-size: 13px;
 }
+
+/* Áreas de toque cómodas en celular (mínimo ~44 px), sin mover el diseño. */
+.promo-bar-cta {
+  align-self: stretch;
+}
+.promo-bar-x {
+  right: 0;
+  width: 44px;
+  height: 34px;
+  border-radius: 0;
+}
+.branch-rating a {
+  display: inline-block;
+  padding: 12px 6px;
+  margin: -12px -6px;
+}
+.sheet-contact a {
+  min-height: 44px;
+}
+.footer-bottom {
+  color: var(--smoke);
+}
