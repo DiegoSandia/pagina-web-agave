@@ -3437,7 +3437,7 @@ a.footer-credit:hover {
     background: linear-gradient(180deg, #ffcd45, #ff9a24);
   }
   .dock,
-  .install,
+  .install:not(.push),
   .promo-bar,
   .burger,
   .scroll-cue {
@@ -3456,4 +3456,81 @@ a.footer-credit:hover {
   .install {
     display: none !important;
   }
+}
+
+.push-bell {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(255, 184, 0, 0.12);
+  font-size: 26px;
+}
+
+/* /avisos admin panel */
+.avisos {
+  min-height: 100svh;
+  padding: calc(32px + env(safe-area-inset-top)) var(--gutter) calc(110px + env(safe-area-inset-bottom));
+}
+.avisos-card {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.avisos-title {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.avisos-count {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--smoke);
+}
+.avisos-count strong {
+  color: var(--gold);
+  font-size: 22px;
+  margin-right: 6px;
+}
+.avisos-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.avisos-preview {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: #f2ece4;
+  color: #1c140f;
+}
+.avisos-preview span {
+  font-size: 12px;
+  color: #6b5d50;
+}
+.avisos-preview p {
+  font-size: 14px;
+}
+.avisos-status {
+  font-size: 14px;
+}
+.avisos-status.is-ok {
+  color: #7ee08a;
+}
+.avisos-status.is-error {
+  color: #ff8a6a;
+}
+.avisos-note {
+  color: var(--smoke);
+  font-size: 13px;
 }

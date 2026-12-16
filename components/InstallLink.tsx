@@ -2,17 +2,29 @@
 
 import { useEffect, useState } from 'react';
 import { openInstall } from './Pwa';
+import { isStandalone, openPush, pushSupported } from './PushOptIn';
 
-/** Footer link that opens the install prompt; hidden once the app is installed. */
+/** Footer links: install the app (in the browser) and turn on notices (where the phone allows it). */
 export default function InstallLink() {
-  const [show, setShow] = useState(false);
+  const [app, setApp] = useState<boolean | null>(null);
+  const [push, setPush] = useState(false);
   useEffect(() => {
-    setShow(!window.matchMedia('(display-mode: standalone)').matches);
+    setApp(isStandalone());
+    setPush(pushSupported() && !!process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY);
   }, []);
-  if (!show) return null;
+  if (app === null) return null;
   return (
-    <button type="button" className="footer-install" onClick={openInstall}>
-      Instalar la app
-    </button>
+    <>
+      {!app && (
+        <button type="button" className="footer-install" onClick={openInstall}>
+          Instalar la app
+        </button>
+      )}
+      {push && (
+        <button type="button" className="footer-install" onClick={openPush}>
+          Recibir avisos
+        </button>
+      )}
+    </>
   );
 }

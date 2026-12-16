@@ -5,7 +5,7 @@
  * phone has no signal. Hashed build files and images are cached as they are
  * used. Bump VERSION to drop every old cache.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = `agave-pages-${VERSION}`;
 const ASSETS = `agave-assets-${VERSION}`;
 const OFFLINE = '/offline';
@@ -92,4 +92,36 @@ self.addEventListener('fetch', (event) => {
       }),
     );
   }
+});
+
+// Notices sent from /avisos or the automatic ones (karaoke, domingo de birria).
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : '' };
+  }
+  const title = data.title || 'El Agave';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || '',
+      icon: '/icons/icon-192.png',
+      badge: '/icons/badge-96.png',
+      lang: 'es-MX',
+      data: { url: data.url || '/' },
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || '/', self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+      const win = wins.find((w) => new URL(w.url).origin === self.location.origin);
+      if (win) return win.navigate(target).then((w) => (w || win).focus());
+      return self.clients.openWindow(target);
+    }),
+  );
 });

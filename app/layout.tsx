@@ -8,6 +8,7 @@ import Tracker from '@/components/Tracker';
 import AdTags from '@/components/AdTags';
 import Pwa from '@/components/Pwa';
 import AppTabs from '@/components/AppTabs';
+import PushOptIn from '@/components/PushOptIn';
 import { SITE } from '@/lib/site';
 import { jsonLd } from '@/lib/schema';
 import './globals.css';
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <AppTabs />
         <Pwa />
+        <PushOptIn />
         <AdTags />
         <Analytics />
         <SpeedInsights />
