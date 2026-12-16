@@ -3189,6 +3189,12 @@ a.footer-credit:hover {
   font-size: 13px;
   line-height: 1.4;
 }
+.qr-steps {
+  max-width: 30ch;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(245, 230, 200, 0.7);
+}
 .qr-url {
   color: var(--smoke);
   font-size: 11px;
@@ -3262,7 +3268,8 @@ a.footer-credit:hover {
   .qr-ticket {
     break-inside: avoid;
   }
-  .qr-tickets {
+  .qr-tickets,
+  .qr-app-sheet {
     break-before: page;
   }
 }

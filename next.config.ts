@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       { source: '/horario', destination: '/sucursales', permanent: false },
       { source: '/ubicacion', destination: '/sucursales', permanent: false },
       { source: '/grupos', destination: '/posadas', permanent: false },
+      { source: '/app', destination: '/?instalar=1&ref=qr-app', permanent: false },
       { source: '/carta', destination: '/menu', permanent: true },
       { source: '/reservas', destination: '/reservar', permanent: true },
     ];

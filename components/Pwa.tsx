@@ -58,10 +58,14 @@ export default function Pwa() {
     window.addEventListener('appinstalled', onInstalled);
     window.addEventListener(OPEN_INSTALL, onOpen);
 
+    // /app (QR de las mesas) llega con ?instalar=1: el aviso sale de inmediato.
+    const directo = new URLSearchParams(window.location.search).has('instalar');
+    const ya = directo ? window.setTimeout(onOpen, 1500) : undefined;
+
     // Offer it once on phones, after they have looked around for a bit.
     const mobile = window.matchMedia('(max-width: 900px)').matches;
     const timer = window.setTimeout(() => {
-      if (!mobile || snoozed()) return;
+      if (directo || !mobile || snoozed()) return;
       if (captured) setMode('android');
       else if (isIos()) setMode('ios');
     }, DELAY_MS);
@@ -71,6 +75,7 @@ export default function Pwa() {
       window.removeEventListener('appinstalled', onInstalled);
       window.removeEventListener(OPEN_INSTALL, onOpen);
       window.clearTimeout(timer);
+      window.clearTimeout(ya);
     };
   }, []);
 

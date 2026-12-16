@@ -30,6 +30,8 @@ const qr = (url: string) =>
     color: { dark: '#0a0706', light: '#ffffff' },
   });
 
+const APP = 'https://el-agave-arandas.com/app';
+
 export default async function QrPage() {
   const cards = await Promise.all(
     CARDS.map(async (c) => ({
@@ -37,6 +39,7 @@ export default async function QrPage() {
       svg: await qr(`https://el-agave-arandas.com${c.path}${c.path.startsWith('/resena') ? '' : '?ref=qr'}`),
     })),
   );
+  const appSvg = await qr(APP);
   const tickets = await Promise.all(
     TICKETS.map(async (t) => ({ ...t, svg: await qr(`https://el-agave-arandas.com${t.path}`) })),
   );
@@ -80,6 +83,24 @@ export default async function QrPage() {
             </article>
           )),
         )}
+      </div>
+
+      <header className="qr-head qr-head-2">
+        <h2>Instala la app</h2>
+        <p>Tercera hoja: 4 tarjetas para las mesas o la barra. El código abre la página con el aviso de instalar ya abierto.</p>
+      </header>
+      <div className="qr-sheet qr-app-sheet">
+        {[0, 1, 2, 3].map((i) => (
+          <article key={`app-${i}`} className="qr-card">
+            <Image src={mark} alt="" width={64} height={56} className="qr-mark" />
+            <p className="qr-eyebrow">Lleva El Agave en tu celular</p>
+            <h2 className="qr-title">Instala la app</h2>
+            <div className="qr-code" dangerouslySetInnerHTML={{ __html: appSvg }} />
+            <p className="qr-note">Menú, reservas y el plan de cada día a un toque. Gratis y sin ocupar espacio.</p>
+            <p className="qr-steps">Android: toca «Instalar» · iPhone: Compartir → «Agregar a inicio»</p>
+            <p className="qr-url">el-agave-arandas.com/app</p>
+          </article>
+        ))}
       </div>
     </main>
   );
