@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import Reserve from '@/components/Reserve';
+import VideoSection from '@/components/VideoSection';
+import { APARTAR_MESA } from '@/lib/videos';
 import Locations from '@/components/Locations';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
@@ -19,6 +21,7 @@ export default function ReservarPage() {
       <Nav />
       <main className="page-main">
         <Reserve asPage />
+        <VideoSection video={APARTAR_MESA} />
         <Locations />
         <Faq topic="reservar" />
       </main>

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import MenuSection from '@/components/MenuSection';
+import VideoSection from '@/components/VideoSection';
+import { INSTALAR_APP } from '@/lib/videos';
 import Faq from '@/components/Faq';
 import Footer from '@/components/Footer';
 import Dock from '@/components/Dock';
@@ -20,6 +22,7 @@ export default function MenuPage() {
       <Nav />
       <main className="page-main">
         <MenuSection asPage />
+        <VideoSection video={INSTALAR_APP} />
         <Faq topic="menu" />
         <section className="page-cta">
           <div className="container page-cta-inner">

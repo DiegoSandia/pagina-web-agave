@@ -3580,6 +3580,56 @@ a.footer-credit:hover {
   font-size: 13px;
 }
 
+/* ==========================================================================
+   Video de la casa — sección con reel vertical
+   ========================================================================== */
+
+.vid-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+.vid-copy {
+  max-width: 54ch;
+}
+
+.vid-copy .btn {
+  margin-top: 30px;
+}
+
+.vid-frame {
+  width: min(340px, 72vw);
+  justify-self: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: var(--ink-2);
+  /* El reel es oscuro: el resplandor lo despega del fondo. */
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(255, 107, 26, 0.12);
+}
+
+.vid-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .vid-grid {
+    grid-template-columns: 1fr;
+  }
+  .vid-copy {
+    max-width: none;
+  }
+  .vid-frame {
+    width: min(320px, 82vw);
+  }
+}
+
 /* Reservar como página: en celular el formulario va justo después del título. */
 @media (max-width: 900px) {
   .reserve-grid.is-page .reserve-copy {
