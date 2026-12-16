@@ -11,7 +11,7 @@ export default function Reserve({ asPage = false }: { asPage?: boolean }) {
 
   return (
     <section id="reservar" className="section reserve" aria-labelledby="reserve-title">
-      <div className="container reserve-grid">
+      <div className={`container reserve-grid ${asPage ? 'is-page' : ''}`}>
         <div className="reserve-copy">
           <p className="eyebrow rv">Aparta tu mesa</p>
           <Title id="reserve-title" className="h-xl rv">Tu mesa <span className="neon">te espera</span></Title>

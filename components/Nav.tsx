@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
 import mark from '@/assets/brand/agave-mark.png';
@@ -23,6 +23,19 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+
+  // Lo que tapa el menú de arriba, para que lo fijo de cada página (p. ej. las
+  // categorías del menú) se acomode debajo y suba cuando el menú se esconde.
+  useEffect(() => {
+    const el = header.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--nav-offset', hidden && !open ? '0px' : el.offsetHeight + 'px');
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hidden, open]);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -50,7 +63,7 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`}>
+      <header ref={header} className={`nav ${scrolled ? 'is-scrolled' : ''} ${hidden && !open ? 'is-hidden' : ''}`}>
         <PromoBar hidden={open} />
         <div className="nav-inner">
           <a href="/" className="nav-brand" onClick={close} aria-label="El Agave, inicio">

@@ -1050,9 +1050,47 @@ address {
    ========================================================================== */
 
 .menu-nav {
+  position: sticky;
+  top: calc(max(var(--nav-offset, 0px), env(safe-area-inset-top)) + 6px);
+  transition: top 0.5s var(--ease);
+  z-index: 20;
   display: grid;
-  gap: 14px;
-  margin-bottom: 28px;
+  gap: 10px;
+  margin: 0 calc(var(--gutter) * -1) 28px;
+  padding: 10px var(--gutter);
+  background: linear-gradient(180deg, rgba(10, 7, 6, 0.96) 70%, rgba(10, 7, 6, 0));
+}
+.menu-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 184, 0, 0.06);
+  color: var(--cream);
+  font-family: var(--f-display);
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.menu-next span:first-child {
+  color: var(--smoke);
+  font-family: var(--f-body, inherit);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+.menu-next span:last-child {
+  color: var(--amber);
+}
+.menu-next:hover {
+  background: rgba(255, 184, 0, 0.12);
+  border-color: var(--amber);
 }
 .pill {
   position: relative;
@@ -3538,6 +3576,75 @@ a.footer-credit:hover {
   color: #ff8a6a;
 }
 .avisos-note {
+  color: var(--smoke);
+  font-size: 13px;
+}
+
+/* Reservar como página: en celular el formulario va justo después del título. */
+@media (max-width: 900px) {
+  .reserve-grid.is-page .reserve-copy {
+    display: contents;
+  }
+  .reserve-grid.is-page {
+    gap: 0;
+  }
+  .reserve-grid.is-page > .rv:last-child {
+    order: 3;
+    margin-top: 22px;
+  }
+  .reserve-grid.is-page .reserve-copy > .eyebrow {
+    order: 1;
+  }
+  .reserve-grid.is-page .reserve-copy > h1 {
+    order: 2;
+  }
+  .reserve-grid.is-page .reserve-copy > .lede {
+    order: 2;
+    margin-top: 12px;
+  }
+  .reserve-grid.is-page .reserve-copy > .perks,
+  .reserve-grid.is-page .reserve-copy > .week-mini,
+  .reserve-grid.is-page .reserve-copy > .direct {
+    order: 4;
+  }
+  .reserve-grid.is-page .reserve-copy > .perks {
+    margin-top: 36px;
+  }
+}
+
+/* "Cómo llegar" de la barra de abajo: elegir sucursal */
+.dock-where {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  z-index: 51;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: #120b08;
+  box-shadow: 0 -10px 40px rgba(10, 7, 6, 0.9), 0 20px 50px -10px rgba(0, 0, 0, 0.8);
+  animation: install-in 0.3s var(--ease-out) both;
+}
+.dock-where p {
+  color: var(--smoke);
+  font-size: 13px;
+  padding: 0 4px 2px;
+}
+.dock-where a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.dock-where strong {
+  color: var(--cream);
+  font-size: 16px;
+}
+.dock-where span {
   color: var(--smoke);
   font-size: 13px;
 }

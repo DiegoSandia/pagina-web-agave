@@ -135,6 +135,21 @@ export default function MenuSection({ asPage = false }: { asPage?: boolean }) {
       setCatId(MENU.find((g) => g.id === id)!.categories[0].id);
     });
   const pickCat = (id: string) => withTransition(panel.current, () => setCatId(id));
+  const nav = useRef<HTMLDivElement>(null);
+
+  // Next category, crossing into the next group at the end (Birria → Tacos … → Desayunos …).
+  const flat = MENU.flatMap((g) => g.categories.map((c) => ({ group: g.id, cat: c.id, label: c.label })));
+  const here = flat.findIndex((x) => x.group === groupId && x.cat === cat.id);
+  const next = here >= 0 && here < flat.length - 1 ? flat[here + 1] : null;
+  const goNext = () => {
+    if (!next) return;
+    withTransition(panel.current, () => {
+      setGroupId(next.group);
+      setCatId(next.cat);
+    });
+    const top = (nav.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 90;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     const select = () => {
@@ -162,7 +177,8 @@ export default function MenuSection({ asPage = false }: { asPage?: boolean }) {
           </p>
         </header>
 
-        <div className="menu-nav rv">
+        <div className="menu-scope">
+        <div ref={nav} className="menu-nav rv">
           <Pill items={MENU} active={groupId} onPick={pickGroup} label="Secciones del menú" size="lg" />
           <Pill items={group.categories} active={cat.id} onPick={pickCat} label={`Categorías de ${group.label}`} size="sm" />
         </div>
@@ -170,6 +186,13 @@ export default function MenuSection({ asPage = false }: { asPage?: boolean }) {
         <div ref={panel} className="menu-panel" role="tabpanel" aria-label={cat.label}>
           <Panel cat={cat} />
         </div>
+        </div>
+
+        {next && (
+          <button type="button" className="menu-next" onClick={goNext}>
+            <span>Sigue</span> {next.label} <span aria-hidden="true">→</span>
+          </button>
+        )}
 
         {MENU_NOTES[groupId] && <p className="menu-note">{MENU_NOTES[groupId]}</p>}
       </div>
