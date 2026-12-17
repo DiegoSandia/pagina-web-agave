@@ -3720,3 +3720,45 @@ a.footer-credit:hover {
 .footer-bottom {
   color: var(--smoke);
 }
+
+/* Portada: estado en vivo + lo que hay hoy */
+.hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.hero-status .hero-live {
+  margin-bottom: 0;
+}
+.today {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  background: rgba(255, 184, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream);
+  font-size: 13px;
+  font-weight: 500;
+  animation: fade-up 0.9s 0.15s var(--ease-out) both;
+}
+.today-day {
+  color: var(--gold);
+  font-weight: 700;
+}
+.today svg {
+  color: var(--amber);
+}
+@media (max-width: 420px) {
+  .today {
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+}

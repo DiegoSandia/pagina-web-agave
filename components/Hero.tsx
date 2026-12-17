@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Embers from './Embers';
 import LiveStatus from './LiveStatus';
+import TodayPlan from './TodayPlan';
 import shot from '@/assets/photos/v2/noche-neon.jpg';
 import { ArrowRight, Pin, Star } from './icons';
 import { SITE, TOTAL_REVIEWS } from '@/lib/site';
@@ -22,7 +23,10 @@ export default function Hero() {
 
       <div className="hero-inner">
         <div className="hero-copy">
-          <LiveStatus className="hero-live" />
+          <div className="hero-status">
+            <LiveStatus className="hero-live" />
+            <TodayPlan className="hero-today" />
+          </div>
 
           <h1 id="hero-title" className="hero-title">
             <span className="line"><span style={{ '--i': 0 } as React.CSSProperties}>Birria que</span></span>
